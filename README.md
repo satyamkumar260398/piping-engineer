@@ -7,9 +7,11 @@ Single-page tuition-center website for Classes 1–8 in Prayagraj, Uttar Pradesh
 - `index.html` — complete website, including inline CSS, vanilla JavaScript, animated classroom SVG and the supplied teacher photograph.
 - `.nojekyll` — tells GitHub Pages to serve the files as a static website.
 - `robots.txt` and `sitemap.xml` — publish both at the domain root so crawlers can discover the homepage.
+- `enquiry-qr.svg` — WhatsApp coaching enquiry QR for 8604634641; deploy alongside the homepage.
+- `prayag-gurukul-banner.pdf` — English 6 ft × 3 ft landscape hoarding. Print at actual size (100%); the QR opens the same WhatsApp chat.
 - `README.md` — this guide.
 
-No framework, package installation or build step is required. No separate image files are needed. Google Fonts are optional external resources; system-font fallbacks are included.
+No framework, package installation or build step is required. The teacher photo and classroom artwork are embedded; the enquiry QR is a separate SVG. Google Fonts are optional external resources; system-font fallbacks are included.
 
 ## Preview
 
