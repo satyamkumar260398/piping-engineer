@@ -27,7 +27,7 @@ Open `index.html` in a browser. English is the default, including when JavaScrip
 - Address: 543/464 Shahganj, near Durga Pooja Park, Prayagraj, Uttar Pradesh 211003.
 - Timings: Monday–Saturday, 9:00 AM–9:00 PM.
 
-The map link searches the supplied address. It is not a verified Google Maps place pin.
+The contact map and directions link use the supplied coordinates `25.4419839, 81.8337800`. Update both URLs if the centre moves.
 
 ## Editing
 
