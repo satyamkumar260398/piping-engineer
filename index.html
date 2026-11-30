@@ -61,7 +61,9 @@
     .hero-art>.classroom-illustration{width:100%;height:auto;aspect-ratio:680/620;display:block}
     .hero-art .art-caption{position:relative;inset:auto;z-index:1;margin:-32px 22px 20px;padding:14px 17px;background:#fffdf7;border:1px solid #e4e7d5;border-radius:17px;box-shadow:0 5px 18px #243e3510;font-size:12px;line-height:1.7}
     .hero-art .art-caption .icon{width:28px;height:28px;flex-shrink:0}
-    .art-motion-control{position:absolute;z-index:3;top:14px;right:14px;display:flex;align-items:center;gap:7px;min-height:44px;padding:9px 13px;border:1px solid #c5d3bf;border-radius:999px;background:#fffdf5;color:#234d42;font-size:11px;font-weight:600;box-shadow:0 3px 10px #294d3710}
+    .art-motion-controls{position:absolute;z-index:3;top:12px;right:12px;display:flex;gap:3px;padding:3px;border:1px solid #c5d3bf;border-radius:14px;background:#fffdf5}
+    .art-motion-control{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 11px;border:0;border-radius:10px;background:transparent;color:#234d42;font-size:13px;font-weight:600}
+    .art-motion-control[aria-pressed=true]:not(:disabled){background:var(--teal);color:white}
     .art-motion-control svg{width:15px;height:15px;flex-shrink:0}
     .art-motion-control:hover{background:#edf3e8}.art-motion-control:disabled{cursor:default;color:#516563}
     .art-motion-ready .art-cloud{animation:classroom-cloud 9s ease-in-out infinite;animation-play-state:paused}
@@ -135,7 +137,10 @@
 <p class="hero-note"><span class="i18n" data-hi="कक्षा 1 से 8 के बच्चों के लिए" data-en="Thoughtful tuition for Classes 1–8">Thoughtful tuition for Classes 1–8</span></p></div>
 <div class="hero-art">
 <!-- Animation is decorative. This control stays hidden until JS is ready. -->
-<button class="art-motion-control" id="art-motion-control" type="button" aria-label="चित्र की हलचल रोकें" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="art-motion-icon" d="M5 3v10M11 3v10"/></svg><span id="art-motion-label">रोकें</span></button>
+<div class="art-motion-controls" role="group" aria-label="Classroom animation" data-aria-en="Classroom animation" data-aria-hi="कक्षा के चित्र की हलचल" hidden>
+<button class="art-motion-control" type="button" data-motion="play" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2l10 6-10 6Z"/></svg><span data-hi="चलाएँ" data-en="Play">Play</span></button>
+<button class="art-motion-control" type="button" data-motion="pause" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="3"><path d="M5 2v12M11 2v12"/></svg><span data-hi="रोकें" data-en="Pause">Pause</span></button>
+</div>
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="620" viewBox="0 0 680 620" class="classroom-illustration" role="img" aria-labelledby="art-title art-desc" fill="none">
   <title id="art-title" data-hi="प्रयाग गुरुकुल में सीखने की खुशी" data-en="The joy of learning at Prayag Gurukul">The joy of learning at Prayag Gurukul</title>
   <desc id="art-desc" data-hi="धूप से भरी कक्षा में लकड़ी की मेज़ पर पढ़ते और लिखते दो भारतीय बच्चे। पीछे एक स्नेही शिक्षिका, मेहराबदार खिड़की, किताबें, पौधे और हरा श्यामपट्ट हैं। प्रयागराज में कक्षा १ से ८ तक के बच्चों के लिए आत्मीय सीखने का वातावरण।" data-en="Two Indian schoolchildren read and write at a wooden desk in a sunlit classroom, encouraged by their teacher. An arched window, books, plants and a green chalkboard create a welcoming learning space for Classes 1–8 in Prayagraj.">Two Indian schoolchildren read and write at a wooden desk in a sunlit classroom, encouraged by their teacher. An arched window, books, plants and a green chalkboard create a welcoming learning space for Classes 1–8 in Prayagraj.</desc>
@@ -730,9 +735,8 @@
     /* Decorative classroom motion: pause on request, offscreen, or in a background tab.
        The operating system's reduced-motion preference always overrides animation. */
     const artwork = document.querySelector('.hero-art');
-    const motionButton = document.getElementById('art-motion-control');
-    const motionLabel = document.getElementById('art-motion-label');
-    const motionIcon = document.getElementById('art-motion-icon');
+    const motionControls = artwork.querySelector('.art-motion-controls');
+    const motionButtons = motionControls.querySelectorAll('button');
     const motionPreference = typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     let motionPaused = false;
@@ -741,21 +745,13 @@
       const reduced = motionPreference.matches;
       artwork.classList.add('art-motion-ready');
       artwork.classList.toggle('art-motion-running', !reduced && !motionPaused && artworkVisible && !document.hidden);
-      motionButton.hidden = false;
-      motionButton.disabled = reduced;
-      motionLabel.textContent = reduced ? tr('स्थिर चित्र', 'Still image') : motionPaused ? tr('चलाएँ', 'Play') : tr('रोकें', 'Pause');
-      const accessibleLabel = reduced
-        ? tr('आपकी कम हलचल की सेटिंग के अनुसार स्थिर चित्र', 'Still illustration, respecting your reduced-motion setting')
-        : motionPaused ? tr('चित्र की हलचल चलाएँ', 'Play illustration animation') : tr('चित्र की हलचल रोकें', 'Pause illustration animation');
-      motionButton.setAttribute('aria-label', accessibleLabel);
-      motionButton.title = accessibleLabel;
-      motionIcon.setAttribute('d', motionPaused && !reduced ? 'M5 3l8 5-8 5Z' : 'M5 3v10M11 3v10');
+      motionControls.hidden = reduced;
+      motionButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.motion === (motionPaused ? 'pause' : 'play'))));
     }
-    motionButton.addEventListener('click', () => {
-      if (motionPreference.matches) return;
-      motionPaused = !motionPaused;
+    motionButtons.forEach(button => button.addEventListener('click', () => {
+      motionPaused = button.dataset.motion === 'pause';
       updateArtMotion();
-    });
+    }));
     document.addEventListener('visibilitychange', updateArtMotion);
     if (typeof motionPreference.addEventListener === 'function') motionPreference.addEventListener('change', updateArtMotion);
     else if (typeof motionPreference.addListener === 'function') motionPreference.addListener(updateArtMotion);
