@@ -68,15 +68,17 @@
     .art-motion-control:hover{background:#edf3e8}.art-motion-control:disabled{cursor:default;color:#516563}
     .art-motion-ready .art-cloud{animation:classroom-cloud 9s ease-in-out infinite;animation-play-state:paused}
     .art-motion-ready .art-sparkle{transform-box:fill-box;transform-origin:center;animation:classroom-sparkle 5s ease-in-out infinite;animation-play-state:paused}
-    .art-motion-ready .art-pencil{transform-box:fill-box;transform-origin:80% 70%;animation:classroom-write 3.8s ease-in-out infinite;animation-play-state:paused}
+    .art-motion-ready .art-teacher{transform-box:fill-box;transform-origin:50% 96%;animation:classroom-lean 5s ease-in-out infinite paused}
+    .art-motion-ready .art-pencil{transform-box:fill-box;transform-origin:18% 15%;animation:classroom-write 2.6s ease-in-out infinite paused}
     .art-motion-ready .art-underline{stroke-dasharray:100 100;animation:classroom-chalk 3s linear infinite paused}
-    .art-motion-ready.art-motion-running :is(.art-cloud,.art-sparkle,.art-pencil,.art-underline){animation-play-state:running}
+    .art-motion-ready.art-motion-running :is(.art-teacher,.art-cloud,.art-sparkle,.art-pencil,.art-underline){animation-play-state:running}
     @keyframes classroom-chalk{0%{stroke-dashoffset:100}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
     @keyframes classroom-cloud{0%,100%{transform:translateX(-5px)}50%{transform:translateX(24px)}}
     @keyframes classroom-sparkle{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
-    @keyframes classroom-write{0%,24%,75%,100%{transform:rotate(0deg)}35%,55%{transform:rotate(-2deg)}45%,65%{transform:rotate(1deg)}}
+    @keyframes classroom-lean{0%,100%{transform:rotate(-3deg)}50%{transform:translateY(3px) rotate(4deg)}}
+    @keyframes classroom-write{0%,100%{transform:rotate(-6deg)}22%{transform:rotate(6deg)}40%{transform:rotate(-3deg)}65%{transform:translateX(3px) rotate(7deg)}82%{transform:rotate(1deg)}}
     @media(max-width:600px){.hero-art{max-width:440px;border-radius:25px}.hero-art .art-caption{margin:-23px 13px 13px;font-size:11px;padding:11px 13px}.art-motion-control{top:10px;right:10px;padding:8px 11px;font-size:10px}}
-    @media(prefers-reduced-motion:reduce){.hero-art .art-cloud,.hero-art .art-sparkle,.hero-art .art-pencil{animation:none!important;transform:none!important}}
+    @media(prefers-reduced-motion:reduce){.hero-art :is(.art-teacher,.art-cloud,.art-sparkle,.art-pencil,.art-underline){animation:none!important;transform:none!important}}
 
     /* Supplied teacher portrait is optimized and embedded; no separate asset required. */
     .teachers{grid-template-columns:minmax(0,760px)}
@@ -241,6 +243,7 @@
 
   <!-- Teacher silhouette and sari, behind the seated children. -->
   <ellipse cx="350" cy="402" rx="83" ry="16" fill="#6C7051" opacity=".08" filter="url(#pg-art-softshadow)"/>
+  <g class="art-teacher">
   <path d="M302 158c-2-25 10-46 32-51 25-5 49 10 52 36 2 18-4 32 3 48 8 18 3 37-13 44h-65c-15-11-15-24-9-40 4-11-2-23 0-37Z" fill="url(#pg-art-hair)"/>
   <path d="M320 226c-24 5-40 17-47 40l-16 59 28 13 17-42-7 108h108l-10-107 16 37 27-12-19-60c-7-21-20-32-45-37Z" fill="url(#pg-art-teal)"/>
   <path d="M300 249c5 10 6 23 1 47m89-47c-5 17-4 30 3 47m-90 46-7 51m87-62 13 66" stroke="#225E55" stroke-width="3" stroke-linecap="round" opacity=".28"/>
@@ -283,6 +286,8 @@
   <path d="m411 294 17 31 34 29c5 5 4 12-3 14-4 2-8 0-12-3l-38-27-19-31Z" fill="url(#pg-art-skin)"/>
   <path d="m407 288 13 24-23 16-13-28Z" fill="#3B8173"/>
   <path d="m418 313-21 13" stroke="#9AC3A6" stroke-width="3"/>
+
+  </g>
 
   <!-- Chairs add structure and depth without crowding the children. -->
   <rect x="164" y="359" width="112" height="110" rx="24" fill="#B78351"/>

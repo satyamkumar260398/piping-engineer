@@ -35,7 +35,7 @@ The contact map and directions link use the supplied coordinates `25.4419839, 81
 
 Edit `index.html` directly. Translated page copy is stored in `data-hi` and `data-en` attributes; keep the initial English HTML text and accessible labels in sync. Contact-routing settings, including both phone numbers and the WhatsApp number, are in the `BUSINESS` object near the bottom. When changing contact details, update the visible HTML, routing settings and structured data. The canonical and sharing URL is https://prayaggurukul.guru/. If the domain changes, update these URLs and the sitemap references together.
 
-The photo is embedded as a JPEG data URL. The classroom illustration is inline SVG. Play and Pause resume or freeze the classroom scene, including the moving cloud and the chalk underline beneath the equation, without restarting it. With reduced motion enabled the image stays still and the controls are hidden.
+The photo is embedded as a JPEG data URL. The classroom illustration is inline SVG. Play and Pause resume or freeze the classroom scene, including the teacher leaning between pupils, the student's writing strokes, the drifting cloud and the chalk underline, without restarting it. With reduced motion enabled the image stays still and the controls are hidden.
 
 ## Enquiries and privacy
 
