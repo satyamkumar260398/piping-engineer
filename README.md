@@ -31,7 +31,7 @@ The map link searches the supplied address. It is not a verified Google Maps pla
 
 ## Editing
 
-Edit `index.html` directly. Translated page copy is stored in `data-hi` and `data-en` attributes; keep the initial English HTML text and accessible labels in sync. Contact-routing settings, including both phone numbers and the WhatsApp number, are in the `BUSINESS` object near the bottom. When changing contact details, update the visible HTML, routing settings and structured data. Add a canonical URL and `og:url` only after the production URL is confirmed.
+Edit `index.html` directly. Translated page copy is stored in `data-hi` and `data-en` attributes; keep the initial English HTML text and accessible labels in sync. Contact-routing settings, including both phone numbers and the WhatsApp number, are in the `BUSINESS` object near the bottom. When changing contact details, update the visible HTML, routing settings and structured data. The canonical and sharing URL is https://prayaggurukul.guru/. If the domain changes, update these URLs and the sitemap references together.
 
 The photo is embedded as a JPEG data URL. The classroom illustration is inline SVG. Animation includes a pause/play control and honors reduced-motion preferences.
 
