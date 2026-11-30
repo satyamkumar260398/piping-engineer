@@ -6,6 +6,7 @@ Single-page tuition-center website for Classes 1–8 in Prayagraj, Uttar Pradesh
 
 - `index.html` — complete website, including inline CSS, vanilla JavaScript, animated classroom SVG and the supplied teacher photograph.
 - `.nojekyll` — tells GitHub Pages to serve the files as a static website.
+- `robots.txt` and `sitemap.xml` — publish both at the domain root so crawlers can discover the homepage.
 - `README.md` — this guide.
 
 No framework, package installation or build step is required. No separate image files are needed. Google Fonts are optional external resources; system-font fallbacks are included.
